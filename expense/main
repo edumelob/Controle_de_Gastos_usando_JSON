@@ -1,0 +1,36 @@
+from expenses import add_expense, list_expenses, total_expenses, filter_by_category
+
+def menu():
+    while True:
+        print("\n===== CONTROLE DE GASTOS =====")
+        print("1 - Adicionar gasto")
+        print("2 - Listar todos os gastos")
+        print("3 - Ver total gasto")
+        print("4 - Filtrar por categoria")
+        print("0 - Sair")
+
+        opc = input("Escolha uma opção: ")
+
+        if opc == "1":
+            cat = input("Categoria: ")
+            desc = input("Descrição: ")
+            try:
+                val = float(input("Valor (R$): "))
+                add_expense(cat, desc, val)
+            except ValueError:
+                print("Valor inválido. Use números.")
+        elif opc == "2":
+            list_expenses()
+        elif opc == "3":
+            total_expenses()
+        elif opc == "4":
+            cat = input("Categoria para filtrar: ")
+            filter_by_category(cat)
+        elif opc == "0":
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida. Tente novamente.")
+
+if __name__ == "__main__":
+    menu()
